@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 
 const REVEAL_VIEWPORT = {
   once: true,
-  amount: 0.12,
+  amount: 'some',
 } as const;
 
 interface RevealProps {

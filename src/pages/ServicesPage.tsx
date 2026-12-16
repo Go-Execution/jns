@@ -89,7 +89,12 @@ export function ServicesPage() {
               >
                 <Reveal className={cn('lg:col-span-6', !imageLeft && 'lg:order-2')}>
                   <ParallaxMedia
-                    className="rounded-3xl h-[320px] sm:h-[420px] shadow-xl bg-zinc-900"
+                    className={cn(
+                      'rounded-3xl shadow-xl bg-zinc-900',
+                      material.isPortrait
+                        ? 'h-[430px] sm:h-[520px]'
+                        : 'h-[320px] sm:h-[420px]'
+                    )}
                     overlay={
                       <>
                         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
@@ -104,7 +109,10 @@ export function ServicesPage() {
                       alt={material.imageAlt}
                       loading="eager"
                       decoding="sync"
-                      className="w-full h-full object-cover"
+                      className={cn(
+                        'w-full h-full object-cover',
+                        material.isPortrait ? 'object-[center_42%]' : 'object-center'
+                      )}
                     />
                   </ParallaxMedia>
                 </Reveal>

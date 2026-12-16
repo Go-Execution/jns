@@ -77,15 +77,16 @@ export function HomePage() {
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
+            poster="/media/jns-fleet-lineup.jpg"
             className="absolute inset-0 w-full h-full object-cover"
-            src="/8457855-uhd_3840_2160_24fps.mp4"
+            src="/media/jns-hero-paving.mp4"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
 
           <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 flex flex-wrap items-center gap-3">
-            <span className="px-4 py-2 rounded-full bg-black/55 backdrop-blur-md border border-white/15 font-mono text-xs uppercase tracking-widest text-white">
-              11 Western Star 4700 Tandems
+            <span className="px-4 py-2 rounded-full bg-black/65 backdrop-blur-md border border-white/20 font-mono text-xs uppercase tracking-widest text-white">
+              11 Western Star 4700 Tandems · USDOT {COMPANY_INFO.usdot}
             </span>
             <Link
               to="/fleet"
@@ -165,8 +166,8 @@ export function HomePage() {
                   className="relative block w-full h-full rounded-3xl overflow-hidden group shadow-lg bg-zinc-900 focus-visible:ring-4 focus-visible:ring-primary"
                 >
                   <img
-                    src={card.image}
-                    alt={card.imageAlt}
+                    src={card.homeImage ?? card.image}
+                    alt={card.homeImageAlt ?? card.imageAlt}
                     loading="eager"
                     decoding="async"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 will-change-transform"
@@ -212,8 +213,8 @@ export function HomePage() {
                 overlay={<div className="absolute inset-0 bg-primary/10 pointer-events-none" />}
               >
                 <img
-                  src="/pexels-zaiwizi-89700396-9529407.jpg"
-                  alt="Loaded Western Star style tandem dump truck on haul road"
+                  src="/media/jns-fleet-lineup.jpg"
+                  alt="JNS Hauling LLC fleet of Western Star 4700 tandem dump trucks lined up in the Columbus yard"
                   loading="eager"
                   decoding="async"
                   className="w-full h-full object-cover"

@@ -7,16 +7,40 @@ export interface MaterialService {
   description: string;
   image: string;
   imageAlt: string;
+  homeImage?: string;
+  homeImageAlt?: string;
+  isPortrait?: boolean;
   applications: string[];
   dispatchNotes: string;
   colSpan: string;
   rowSpan: string;
 }
 
+export interface FleetMediaItem {
+  id: string;
+  title: string;
+  unitTag: string;
+  caption: string;
+  src: string;
+  alt: string;
+  orientation: 'landscape' | 'portrait';
+}
+
+export interface FieldVideoItem {
+  id: string;
+  title: string;
+  tag: string;
+  caption: string;
+  src: string;
+  poster: string;
+  orientation: 'landscape' | 'portrait';
+}
+
 export const COMPANY_INFO = {
   name: 'JNS Hauling LLC',
   owner: 'Jeremy Gabrielson',
   established: 2014,
+  usdot: '2533687',
   phoneDisplay: '(706) 681-1765',
   phoneHref: 'tel:706-681-1765',
   email: 'jandshauling@icloud.com',
@@ -40,6 +64,7 @@ export const MANIFEST_ENTRIES: ReadonlyArray<{
   { label: 'ESTABLISHED', value: '2014' },
   { label: 'STATUS', value: 'DBE CERTIFIED', highlight: true },
   { label: 'FLEET', value: '11 TANDEMS' },
+  { label: 'USDOT', value: '2533687' },
   { label: 'SERVICE AREA', value: 'GA · AL' },
 ];
 
@@ -52,8 +77,11 @@ export const MATERIALS: MaterialService[] = [
     subtitle: 'Site Grading, Structural Fill & Excavation Haul-Off',
     description:
       'Consistent tandem dump truck hauling for site preparation, mass excavation cut-and-fill, borrow pit transport, and spoil removal across active commercial and residential sites.',
-    image: '/pexels-zaiwizi-89700396-9529407.jpg',
-    imageAlt: 'Loaded tandem dump truck hauling dirt and stone along a jobsite haul road',
+    image: '/media/jns-loading-dirt-006.jpg',
+    imageAlt: 'Excavator loading red dirt and clay into JNS 006 Western Star 4700 tandem dump truck',
+    homeImage: '/media/jns-site-crane-005.jpg',
+    homeImageAlt: 'JNS 005 Western Star 4700 tandem dump truck staged on an active commercial grading site',
+    isPortrait: true,
     applications: [
       'Select structural fill and subgrade stabilization',
       'Clean topsoil and final grading material delivery',
@@ -72,8 +100,8 @@ export const MATERIALS: MaterialService[] = [
     subtitle: 'Masonry, Concrete, Utility Bedding & Fill Sand',
     description:
       'Clean, timely transport from regional quarries and sand pits directly to concrete batch sites, utility trenches, and masonry laydown areas.',
-    image: '/pexels-nc-farm-bureau-mark-17765495.jpg',
-    imageAlt: 'Stockpiled sand and bulk hauling equipment at a material yard',
+    image: '/media/jns-quarry-lineup.jpg',
+    imageAlt: 'Four JNS Western Star 4700 tandem dump trucks lined up for loading at quarry fines stockpiles',
     applications: [
       'Utility pipe bedding and trench backfill',
       'Masonry and concrete sand supply runs',
@@ -92,8 +120,8 @@ export const MATERIALS: MaterialService[] = [
     subtitle: 'Crushed Stone, Road Base, Gravel & Riprap',
     description:
       'Dependable bulk hauling of crushed stone, graded aggregate base (GAB), #57 stone, surge stone, and driveway or haul-road aggregate from local quarries.',
-    image: '/pexels-soner-mazlum-182555-6890415.jpg',
-    imageAlt: 'Crushed aggregate conveyor and stone stockpiles at an industrial quarry',
+    image: '/media/jns-dumping-rock-blue.jpg',
+    imageAlt: 'Blue JNS Western Star 4700 tandem dump truck tipping crushed aggregate rock on site',
     applications: [
       'Graded Aggregate Base (GAB) for road and pad prep',
       '#57, #67, and #89 crushed stone for drainage and concrete',
@@ -112,8 +140,8 @@ export const MATERIALS: MaterialService[] = [
     subtitle: 'Hot-Mix Asphalt Delivery & Millings Haul-Off',
     description:
       'Dedicated tandem support for highway paving crews, parking lot contractors, and resurfacing jobs — keeping pavers fed on schedule and hauling away milled material.',
-    image: '/pexels-alfinauzikri-5696170.jpg',
-    imageAlt: 'Heavy commercial truck operating on a paved highway corridor',
+    image: '/media/jns-night-paving.jpg',
+    imageAlt: 'Multiple JNS dump trucks supporting a night roadway paving and milling operation',
     applications: [
       'Hot-mix asphalt transport from plant to paver hopper',
       'DOT roadway, municipal street, and commercial lot paving',
@@ -123,6 +151,120 @@ export const MATERIALS: MaterialService[] = [
     dispatchNotes: 'Multi-truck staging coordinated directly with plant loadout and paving foremen.',
     colSpan: 'md:col-span-12',
     rowSpan: 'md:row-span-1',
+  },
+];
+
+export const FLEET_GALLERY: FleetMediaItem[] = [
+  {
+    id: 'fleet-yard-lineup',
+    title: 'Columbus Yard Fleet Lineup',
+    unitTag: 'FLEET · COLUMBUS, GA',
+    caption: 'White and blue JNS Western Star 4700 tandems staged in our Columbus operations yard.',
+    src: '/media/jns-fleet-lineup.jpg',
+    alt: 'Full lineup of JNS Hauling LLC Western Star 4700 tandem dump trucks parked in the Columbus yard',
+    orientation: 'landscape',
+  },
+  {
+    id: 'quarry-loadout',
+    title: 'Multi-Truck Quarry Loadout',
+    unitTag: 'JNS 004 · 005 · 006',
+    caption: 'Coordinated multi-unit staging at the aggregate pit alongside heavy wheel-loader loading.',
+    src: '/media/jns-quarry-lineup.jpg',
+    alt: 'Four JNS tandem dump trucks queued beside stockpiles while a wheel loader fills the end unit',
+    orientation: 'landscape',
+  },
+  {
+    id: 'scale-weigh-in',
+    title: 'Scale Ticket Weigh-In',
+    unitTag: 'UNIT JNS 008',
+    caption: 'Tarped tandem load crossing the certified weighbridge for scale-ticket verification.',
+    src: '/media/jns-scale-008.jpg',
+    alt: 'JNS 008 tandem dump truck tarped and parked on a truck weigh scale',
+    orientation: 'portrait',
+  },
+  {
+    id: 'dirt-excavator-load',
+    title: 'Excavator Cut-and-Fill Load',
+    unitTag: 'UNIT JNS 006',
+    caption: 'Active dirt and clay haul-off cycle directly under the site excavator bucket.',
+    src: '/media/jns-loading-dirt-006.jpg',
+    alt: 'Excavator bucket loading red dirt into JNS 006 Western Star tandem dump truck',
+    orientation: 'portrait',
+  },
+  {
+    id: 'aggregate-dump',
+    title: 'Hydraulic Rock & Base Dump',
+    unitTag: 'BLUE TANDEM UNIT',
+    caption: 'High-lift hydraulic dump body tipping heavy stone and base material at drop point.',
+    src: '/media/jns-dumping-rock-blue.jpg',
+    alt: 'Blue JNS Western Star tandem dump truck with raised bed unloading crushed stone',
+    orientation: 'landscape',
+  },
+  {
+    id: 'commercial-site',
+    title: 'Commercial Construction Staging',
+    unitTag: 'UNIT JNS 005',
+    caption: 'Tandem unit JNS 005 staged beside heavy crane and structural steel work.',
+    src: '/media/jns-site-crane-005.jpg',
+    alt: 'JNS 005 Western Star 4700 tandem dump truck parked beside a lattice boom crane on site',
+    orientation: 'landscape',
+  },
+  {
+    id: 'night-paving',
+    title: 'Night Highway & Milling Runs',
+    unitTag: 'NIGHT DISPATCH',
+    caption: 'Multi-truck night paving and milling cycles keeping lane closures moving on schedule.',
+    src: '/media/jns-night-paving.jpg',
+    alt: 'JNS dump trucks operating under jobsite work lights during night roadway paving',
+    orientation: 'landscape',
+  },
+  {
+    id: 'end-dump-dot',
+    title: 'Tractor & End-Dump Rig',
+    unitTag: 'USDOT 2533687',
+    caption: 'Heavy tandem tractor with high-capacity end-dump trailer displaying USDOT 2533687.',
+    src: '/media/jns-end-dump-dot.jpg',
+    alt: 'White JNS Hauling tractor with USDOT 2533687 on the door pulling a white end-dump trailer',
+    orientation: 'landscape',
+  },
+  {
+    id: 'end-dump-dusk',
+    title: 'Bulk End-Dump Support',
+    unitTag: 'TRACTOR-TRAILER',
+    caption: 'Evening staging with tandem tractor and steel end-dump trailer ready for roll-out.',
+    src: '/media/jns-end-dump-dusk.jpg',
+    alt: 'JNS tractor coupled to a black steel end-dump trailer parked at dusk',
+    orientation: 'landscape',
+  },
+];
+
+export const FIELD_VIDEOS: FieldVideoItem[] = [
+  {
+    id: 'video-curb-paving',
+    title: 'Tandem Paving & Crew Feed',
+    tag: 'UNIT JNS 005',
+    caption: 'JNS 005 backing smoothly into a paving hopper and raising its bed in controlled stages.',
+    src: '/media/jns-video-curb-paving.mp4',
+    poster: '/media/jns-site-crane-005.jpg',
+    orientation: 'portrait',
+  },
+  {
+    id: 'video-grading-load',
+    title: 'Site Clearing & Dirt Loading',
+    tag: 'EARTHWORK',
+    caption: 'On-site grading haul-off with track loader cycling straight into our tandem dump bed.',
+    src: '/media/jns-video-grading-load.mp4',
+    poster: '/media/jns-loading-dirt-006.jpg',
+    orientation: 'portrait',
+  },
+  {
+    id: 'video-fleet-dispatch',
+    title: 'Dual-Unit Jobsite Rollout',
+    tag: 'URBAN CORRIDOR',
+    caption: 'Two JNS Western Star tandems maneuvering through an urban infrastructure corridor.',
+    src: '/media/jns-video-fleet-dispatch.mp4',
+    poster: '/media/jns-fleet-lineup.jpg',
+    orientation: 'portrait',
   },
 ];
 
@@ -143,9 +285,9 @@ export const FLEET_HIGHLIGHTS = [
     detail: 'Over a decade moving bulk construction materials out of Columbus, Georgia.',
   },
   {
-    label: 'Compliance Status',
-    value: 'DBE Certified',
-    detail: 'Verified Disadvantaged Business Enterprise supporting public and prime-contractor bids.',
+    label: 'DOT & Compliance',
+    value: 'USDOT 2533687',
+    detail: 'DBE-certified carrier operating inspected, compliant vehicles across GA & AL.',
   },
 ] as const;
 

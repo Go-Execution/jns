@@ -78,14 +78,23 @@ export function CareersPage() {
               ))}
             </StaggerGroup>
 
-            <Reveal delay={0.12} className="rounded-3xl bg-foreground text-background p-7">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary block mb-2">
-                COLUMBUS YARD LOCATION
-              </span>
-              <p className="font-semibold text-white">{COMPANY_INFO.fullAddress}</p>
-              <p className="text-xs text-zinc-400 mt-2">
-                Questions before applying? Call {COMPANY_INFO.phoneDisplay} or email {COMPANY_INFO.email}.
-              </p>
+            <Reveal delay={0.12} className="rounded-3xl overflow-hidden border border-border bg-white shadow-sm">
+              <img
+                src="/media/jns-end-dump-dusk.jpg"
+                alt="JNS Hauling Western Star rig staged in the yard"
+                loading="eager"
+                decoding="sync"
+                className="w-full h-52 object-cover"
+              />
+              <div className="p-6 bg-foreground text-background">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary block mb-2">
+                  COLUMBUS YARD LOCATION
+                </span>
+                <p className="font-semibold text-white">{COMPANY_INFO.fullAddress}</p>
+                <p className="text-xs text-zinc-400 mt-2">
+                  Questions before applying? Call {COMPANY_INFO.phoneDisplay} or email {COMPANY_INFO.email}.
+                </p>
+              </div>
             </Reveal>
           </div>
 

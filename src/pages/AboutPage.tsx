@@ -32,10 +32,17 @@ export function AboutPage() {
       <section className="py-16 md:py-24 px-6">
         <div className="container mx-auto max-w-7xl grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <Reveal className="lg:col-span-6">
-            <ParallaxMedia className="rounded-3xl h-[340px] md:h-[460px] shadow-xl bg-zinc-900">
+            <ParallaxMedia
+              className="rounded-3xl h-[340px] md:h-[460px] shadow-xl bg-zinc-900"
+              overlay={
+                <span className="absolute bottom-5 left-5 font-mono text-xs px-3.5 py-1.5 rounded-full bg-zinc-950/80 backdrop-blur-md text-white border border-white/25">
+                  USDOT {COMPANY_INFO.usdot} · JNS HAULING LLC
+                </span>
+              }
+            >
               <img
-                src="/pexels-soner-mazlum-182555-6890415.jpg"
-                alt="Industrial aggregate processing and stockpiles"
+                src="/media/jns-end-dump-dot.jpg"
+                alt="JNS Hauling LLC tractor displaying USDOT 2533687 with white end-dump trailer"
                 loading="eager"
                 decoding="sync"
                 className="w-full h-full object-cover"
@@ -68,6 +75,7 @@ export function AboutPage() {
                   { label: 'Owner', value: COMPANY_INFO.owner },
                   { label: 'Year Established', value: String(COMPANY_INFO.established) },
                   { label: 'Certification', value: COMPANY_INFO.certification },
+                  { label: 'USDOT Number', value: COMPANY_INFO.usdot },
                   { label: 'Fleet Composition', value: `${COMPANY_INFO.fleetCount} ${COMPANY_INFO.fleetModel} Tandems` },
                   { label: 'Primary Yard', value: COMPANY_INFO.fullAddress },
                   { label: 'Service Territory', value: 'Georgia & Alabama' },

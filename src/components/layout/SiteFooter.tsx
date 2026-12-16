@@ -100,7 +100,7 @@ export function SiteFooter() {
         <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
           <span className="flex items-center gap-2 text-foreground font-mono text-xs uppercase tracking-wider">
             <ShieldCheck size={15} className="text-primary" />
-            {COMPANY_INFO.certification} · Columbus, GA
+            {COMPANY_INFO.certification} · USDOT {COMPANY_INFO.usdot} · Columbus, GA
           </span>
           <span className="w-1 h-1 rounded-full bg-border hidden sm:inline-block" />
           <Link to="/privacy" className="hover:text-foreground transition-colors">

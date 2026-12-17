@@ -70,8 +70,8 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Full-bleed video showcase with smooth scroll-linked parallax */}
-        <HeroParallaxFrame className="w-full h-[48vh] sm:h-[60vh] lg:h-[70vh] rounded-[2rem] md:rounded-[3rem] overflow-hidden relative shadow-2xl bg-zinc-900">
+        {/* Full-bleed web banner video showcase with smooth scroll-linked parallax */}
+        <HeroParallaxFrame className="w-full aspect-[16/7] sm:aspect-[16/6] md:aspect-[16/5] rounded-[1.5rem] sm:rounded-[2rem] md:rounded-[2.5rem] overflow-hidden relative shadow-2xl bg-zinc-900">
           <video
             autoPlay
             muted
@@ -80,24 +80,24 @@ export function HomePage() {
             preload="auto"
             poster="/media/jns-fleet-lineup.jpg"
             className="absolute inset-0 w-full h-full object-cover"
-            src="/media/jns-hero-paving.mp4"
+            src="/media/jns-hero-banner.mp4"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent pointer-events-none" />
 
-          <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 flex flex-wrap items-center gap-3">
-            <span className="px-4 py-2 rounded-full bg-black/65 backdrop-blur-md border border-white/20 font-mono text-xs uppercase tracking-widest text-white">
+          <div className="absolute bottom-3 left-3 sm:bottom-5 sm:left-6 md:bottom-7 md:left-8 hidden sm:flex flex-wrap items-center gap-3">
+            <span className="px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 font-mono text-xs uppercase tracking-widest text-white">
               11 Western Star 4700 Tandems · USDOT {COMPANY_INFO.usdot}
             </span>
             <Link
               to="/fleet"
-              className="px-4 py-2 rounded-full bg-primary text-primary-foreground font-mono text-xs font-semibold uppercase tracking-wider hover:bg-primary-hover transition-colors inline-flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-full bg-primary text-primary-foreground font-mono text-xs font-semibold uppercase tracking-wider hover:bg-primary-hover transition-colors inline-flex items-center gap-1.5"
             >
               View Fleet <ArrowRight size={13} />
             </Link>
           </div>
 
-          <div className="absolute bottom-8 right-10 hidden md:block pointer-events-none">
-            <span className="font-display text-[5.5rem] leading-none font-bold text-white/90 drop-shadow-2xl">
+          <div className="absolute bottom-5 right-8 hidden md:block pointer-events-none">
+            <span className="font-display text-[4.5rem] leading-none font-bold text-white/90 drop-shadow-2xl">
               JNS
             </span>
           </div>

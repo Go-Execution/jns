@@ -9,11 +9,12 @@ import {
 } from 'lucide-react';
 import {
   COMPANY_INFO,
+  FIELD_VIDEOS,
+  FLEET_GALLERY,
   MANIFEST_ENTRIES,
   MATERIALS,
 } from '@/data/siteData';
 import {
-  HeroParallaxFrame,
   ParallaxMedia,
   Reveal,
   StaggerGroup,
@@ -27,85 +28,67 @@ export function HomePage() {
   useDocumentTitle();
   return (
     <div>
-      {/* Hero */}
-      <section className="relative pt-32 md:pt-40 px-6 max-w-[1400px] mx-auto flex flex-col">
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-10 mb-12 md:mb-16">
-          <div className="w-full lg:w-[64%]">
-            <Reveal immediate delay={0.02} y={14}>
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-secondary border border-border mb-6">
-                <span className="w-2 h-2 rounded-full bg-primary" />
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
-                  DBE Certified · Columbus, GA · Est. 2014
-                </span>
-              </div>
-            </Reveal>
+      {/* Full-Bleed Hero Banner Video */}
+      <section className="relative mt-[68px] lg:mt-[76px] w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] flex items-end bg-zinc-950 overflow-hidden">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/media/jns-fleet-lineup.jpg"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          src="/media/jns-hero-banner.mp4"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/30 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
 
-            <Reveal immediate delay={0.06} y={20}>
-              <h1 className="text-[2.75rem] sm:text-[4rem] lg:text-[5.5rem] font-display tracking-tight font-bold leading-[1.03] text-foreground">
-                Moving Georgia &amp; Alabama Forward
-              </h1>
-            </Reveal>
-          </div>
+        <div className="relative z-10 container mx-auto max-w-[1400px] px-6 py-14 sm:py-16 lg:py-20 w-full">
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8">
+            <div className="w-full lg:w-[66%]">
+              <Reveal immediate delay={0.02} y={14}>
+                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 mb-5">
+                  <span className="w-2 h-2 rounded-full bg-primary" />
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-white">
+                    DBE Certified · Columbus, GA · Est. 2014 · USDOT {COMPANY_INFO.usdot}
+                  </span>
+                </div>
+              </Reveal>
 
-          <div className="w-full lg:w-[32%] flex flex-col items-start lg:pb-2">
-            <Reveal immediate delay={0.14} y={18}>
-              <p className="text-base sm:text-lg text-muted mb-7 font-medium leading-relaxed">
-                DBE-certified dump truck hauling for dirt, sand, aggregate, and asphalt. Grounded in dispatch discipline and backed by 11 Western Star 4700 tandems.
-              </p>
-              <div className="flex flex-wrap items-center gap-3">
-                <Link
-                  to="/quote"
-                  className="inline-flex items-center justify-center gap-2 bg-foreground text-background hover:bg-zinc-800 rounded-full px-7 py-3.5 text-sm sm:text-base font-bold transition-colors"
-                >
-                  Get a Quote <ArrowRight size={17} />
-                </Link>
-                <Link
-                  to="/careers"
-                  className="inline-flex items-center justify-center bg-transparent border border-border text-foreground hover:bg-secondary rounded-full px-7 py-3.5 text-sm sm:text-base font-semibold transition-colors"
-                >
-                  Apply to Drive
-                </Link>
-              </div>
-            </Reveal>
+              <Reveal immediate delay={0.06} y={20}>
+                <h1 className="text-[2.5rem] sm:text-[3.75rem] lg:text-[5.25rem] font-display tracking-tight font-bold leading-[1.03] text-white drop-shadow-sm">
+                  Moving Georgia &amp; Alabama Forward
+                </h1>
+              </Reveal>
+            </div>
+
+            <div className="w-full lg:w-[32%] flex flex-col items-start lg:pb-1">
+              <Reveal immediate delay={0.14} y={18}>
+                <p className="text-base sm:text-lg text-zinc-200 mb-6 font-medium leading-relaxed">
+                  DBE-certified dump truck hauling for dirt, sand, aggregate, and asphalt. Grounded in dispatch discipline and backed by 11 Western Star 4700 tandems.
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    to="/quote"
+                    className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-primary-hover rounded-full px-7 py-3.5 text-sm sm:text-base font-bold transition-colors shadow-lg"
+                  >
+                    Get a Quote <ArrowRight size={17} />
+                  </Link>
+                  <Link
+                    to="/careers"
+                    className="inline-flex items-center justify-center bg-white/10 backdrop-blur-md border border-white/25 text-white hover:bg-white/20 rounded-full px-7 py-3.5 text-sm sm:text-base font-semibold transition-colors"
+                  >
+                    Apply to Drive
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
           </div>
         </div>
-
-        {/* Full-bleed web banner video showcase with smooth scroll-linked parallax */}
-        <HeroParallaxFrame className="w-full aspect-[16/7] sm:aspect-[16/6] md:aspect-[16/5] rounded-[1.5rem] sm:rounded-[2rem] md:rounded-[2.5rem] overflow-hidden relative shadow-2xl bg-zinc-900">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            poster="/media/jns-fleet-lineup.jpg"
-            className="absolute inset-0 w-full h-full object-cover"
-            src="/media/jns-hero-banner.mp4"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent pointer-events-none" />
-
-          <div className="absolute bottom-3 left-3 sm:bottom-5 sm:left-6 md:bottom-7 md:left-8 hidden sm:flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 font-mono text-xs uppercase tracking-widest text-white">
-              11 Western Star 4700 Tandems · USDOT {COMPANY_INFO.usdot}
-            </span>
-            <Link
-              to="/fleet"
-              className="px-3.5 py-1.5 rounded-full bg-primary text-primary-foreground font-mono text-xs font-semibold uppercase tracking-wider hover:bg-primary-hover transition-colors inline-flex items-center gap-1.5"
-            >
-              View Fleet <ArrowRight size={13} />
-            </Link>
-          </div>
-
-          <div className="absolute bottom-5 right-8 hidden md:block pointer-events-none">
-            <span className="font-display text-[4.5rem] leading-none font-bold text-white/90 drop-shadow-2xl">
-              JNS
-            </span>
-          </div>
-        </HeroParallaxFrame>
       </section>
 
       {/* Manifest Strip */}
-      <section aria-label="Company credentials manifest" className="mt-12 md:mt-16 border-y border-border bg-foreground text-background">
+      <section aria-label="Company credentials manifest" className="border-y border-white/10 bg-foreground text-background">
         <div className="container mx-auto max-w-7xl px-6 py-5">
           <StaggerGroup className="flex flex-wrap justify-center md:justify-between items-center gap-x-6 gap-y-3 font-mono text-xs sm:text-sm tracking-[0.14em] uppercase">
             {MANIFEST_ENTRIES.map((entry, idx) => (
@@ -267,6 +250,120 @@ export function HomePage() {
                 </Link>
               </div>
             </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Official Fleet Photos & Field Videos Gallery */}
+      <section id="gallery" className="py-20 md:py-28 px-6 relative">
+        <div className="container mx-auto max-w-7xl">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+            <Reveal>
+              <span className="font-mono text-xs font-semibold text-primary-hover tracking-[0.2em] uppercase block mb-3">
+                Official Fleet Gallery
+              </span>
+              <h2 className="text-3xl md:text-5xl font-display tracking-tight text-foreground font-extrabold">
+                Our Trucks on the Jobsite
+              </h2>
+            </Reveal>
+            <Reveal delay={0.08} className="flex flex-col items-start md:items-end gap-3">
+              <p className="text-muted max-w-md text-base font-medium md:text-right">
+                Real JNS Hauling LLC equipment on the scale, in quarries, and supporting active Georgia &amp; Alabama sites.
+              </p>
+              <Link
+                to="/fleet#field-videos"
+                className="inline-flex items-center gap-2 text-sm font-bold text-foreground hover:text-primary-hover transition-colors"
+              >
+                Full Fleet Specs &amp; Videos <ArrowRight size={16} />
+              </Link>
+            </Reveal>
+          </div>
+
+          <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {FLEET_GALLERY.map((item) => (
+              <StaggerItem
+                key={item.id}
+                className="rounded-3xl bg-white border border-border overflow-hidden shadow-sm group flex flex-col"
+              >
+                <div
+                  className={
+                    item.orientation === 'portrait'
+                      ? 'relative h-[300px] sm:h-[320px] overflow-hidden bg-zinc-900'
+                      : 'relative h-[240px] sm:h-[250px] overflow-hidden bg-zinc-900'
+                  }
+                >
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="eager"
+                    decoding="sync"
+                    className={
+                      item.orientation === 'portrait'
+                        ? 'w-full h-full object-cover object-[center_35%] transition-transform duration-700 ease-out group-hover:scale-105'
+                        : 'w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
+                    }
+                  />
+                  <span className="absolute top-4 left-4 font-mono text-[11px] uppercase tracking-[0.16em] px-3 py-1 rounded-full bg-zinc-950/80 backdrop-blur-md text-white border border-white/20">
+                    {item.unitTag}
+                  </span>
+                </div>
+                <div className="p-5 flex-1">
+                  <h3 className="text-lg font-display font-bold text-foreground mb-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-muted leading-relaxed">{item.caption}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+
+          {/* Field Operations Reels */}
+          <div className="mt-16 pt-14 border-t border-border">
+            <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div>
+                <span className="font-mono text-xs font-semibold text-primary-hover tracking-[0.2em] uppercase block mb-2">
+                  Live Field Footage
+                </span>
+                <h3 className="text-2xl md:text-4xl font-display font-extrabold text-foreground">
+                  JNS Equipment in Action
+                </h3>
+              </div>
+              <Link
+                to="/fleet#field-videos"
+                className="text-sm font-bold text-foreground hover:text-primary-hover transition-colors inline-flex items-center gap-1.5"
+              >
+                Watch All Videos on Fleet Page <ArrowRight size={15} />
+              </Link>
+            </Reveal>
+
+            <StaggerGroup className="grid md:grid-cols-3 gap-6">
+              {FIELD_VIDEOS.map((video) => (
+                <StaggerItem
+                  key={video.id}
+                  className="rounded-3xl bg-foreground text-background border border-border overflow-hidden flex flex-col shadow-lg"
+                >
+                  <div className="bg-black flex justify-center">
+                    <video
+                      controls
+                      muted
+                      playsInline
+                      preload="auto"
+                      className="w-full aspect-[9/16] max-h-[480px] object-cover"
+                      src={video.src}
+                    />
+                  </div>
+                  <div className="p-5">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary block mb-1">
+                      {video.tag}
+                    </span>
+                    <h4 className="text-base font-display font-bold text-white mb-1">
+                      {video.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{video.caption}</p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
           </div>
         </div>
       </section>

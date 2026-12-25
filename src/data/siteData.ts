@@ -76,7 +76,7 @@ export const MATERIALS: MaterialService[] = [
     shortLabel: 'DIRT & SOIL',
     subtitle: 'Site Grading, Structural Fill & Excavation Haul-Off',
     description:
-      'Consistent tandem dump truck hauling for site preparation, mass excavation cut-and-fill, borrow pit transport, and spoil removal across active commercial and residential sites.',
+      'Consistent tandem dump truck hauling for site preparation, mass excavation cut-and-fill, borrow site transport, and spoil removal across active commercial and residential sites.',
     image: '/media/jns-loading-dirt-006.jpg',
     imageAlt: 'Excavator loading red dirt and clay into JNS 006 Western Star 4700 tandem dump truck',
     homeImage: '/media/jns-site-crane-005.jpg',
@@ -86,7 +86,7 @@ export const MATERIALS: MaterialService[] = [
       'Select structural fill and subgrade stabilization',
       'Clean topsoil and final grading material delivery',
       'Excavation spoil, clay, and site-clearing haul-off',
-      'Borrow pit to jobsite cycle coordination',
+      'Supply site to jobsite cycle coordination',
     ],
     dispatchNotes: 'Available for single-load deliveries or multi-truck continuous cycle work.',
     colSpan: 'md:col-span-8',
@@ -99,7 +99,7 @@ export const MATERIALS: MaterialService[] = [
     shortLabel: 'SAND',
     subtitle: 'Masonry, Concrete, Utility Bedding & Fill Sand',
     description:
-      'Clean, timely transport from regional quarries and sand pits directly to concrete batch sites, utility trenches, and masonry laydown areas.',
+      'Clean, timely transport from regional quarries and sand yards directly to concrete batch sites, utility trenches, and masonry laydown areas.',
     image: '/media/jns-quarry-lineup.jpg',
     imageAlt: 'Four JNS Western Star 4700 tandem dump trucks lined up for loading at quarry fines stockpiles',
     applications: [
@@ -168,7 +168,7 @@ export const FLEET_GALLERY: FleetMediaItem[] = [
     id: 'quarry-loadout',
     title: 'Multi-Truck Quarry Loadout',
     unitTag: 'JNS 004 · 005 · 006',
-    caption: 'Coordinated multi-unit staging at the aggregate pit alongside heavy wheel-loader loading.',
+    caption: 'Coordinated multi-unit staging at the aggregate quarry alongside heavy wheel-loader loading.',
     src: '/media/jns-quarry-lineup.jpg',
     alt: 'Four JNS tandem dump trucks queued beside stockpiles while a wheel loader fills the end unit',
     orientation: 'landscape',
@@ -245,7 +245,7 @@ export const FIELD_VIDEOS: FieldVideoItem[] = [
     tag: 'UNIT JNS 005',
     caption: 'JNS 005 backing smoothly into a paving hopper and raising its bed in controlled stages.',
     src: '/media/jns-video-curb-paving.mp4',
-    poster: '/media/jns-site-crane-005.jpg',
+    poster: '/media/jns-poster-curb-paving.jpg',
     orientation: 'portrait',
   },
   {
@@ -254,7 +254,7 @@ export const FIELD_VIDEOS: FieldVideoItem[] = [
     tag: 'EARTHWORK',
     caption: 'On-site grading haul-off with track loader cycling straight into our tandem dump bed.',
     src: '/media/jns-video-grading-load.mp4',
-    poster: '/media/jns-loading-dirt-006.jpg',
+    poster: '/media/jns-poster-grading-load.jpg',
     orientation: 'portrait',
   },
   {
@@ -263,7 +263,7 @@ export const FIELD_VIDEOS: FieldVideoItem[] = [
     tag: 'URBAN CORRIDOR',
     caption: 'Two JNS Western Star tandems maneuvering through an urban infrastructure corridor.',
     src: '/media/jns-video-fleet-dispatch.mp4',
-    poster: '/media/jns-fleet-lineup.jpg',
+    poster: '/media/jns-poster-fleet-dispatch.jpg',
     orientation: 'portrait',
   },
 ];
@@ -414,6 +414,6 @@ export const ABOUT_FAQ = [
     id: 'about-materials-supply',
     title: 'Do you provide hauling-only or supply-and-haul quotes?',
     description:
-      'We primarily provide dedicated tandem dump truck hauling from your designated pit, quarry, or asphalt plant. Reach out with your project details so dispatch can confirm what your job requires.',
+      'We primarily provide dedicated tandem dump truck hauling from your designated quarry or asphalt plant. Reach out with your project details so dispatch can confirm what your job requires.',
   },
 ] as const;

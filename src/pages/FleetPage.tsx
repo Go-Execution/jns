@@ -206,7 +206,8 @@ export function FleetPage() {
                   controls
                   muted
                   playsInline
-                  preload="auto"
+                  preload="none"
+                  poster="/media/jns-poster-paving.jpg"
                   className="w-full aspect-video object-cover"
                   src="/media/jns-hero-paving.mp4"
                 />
@@ -237,7 +238,8 @@ export function FleetPage() {
                     controls
                     muted
                     playsInline
-                    preload="auto"
+                    preload="none"
+                    poster={video.poster}
                     className="w-full aspect-[9/16] max-h-[520px] object-cover"
                     src={video.src}
                   />

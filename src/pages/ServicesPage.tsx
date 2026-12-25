@@ -33,7 +33,7 @@ export function ServicesPage() {
         eyebrow="CAPABILITIES · BULK HAULING"
         breadcrumb="Services & Materials"
         title="Materials & Hauling Services"
-        description="DBE-certified tandem dump truck transport across Georgia and Alabama. We haul dirt, sand, aggregate, and asphalt from quarries, borrow pits, and plants straight to active jobsites."
+        description="DBE-certified tandem dump truck transport across Georgia and Alabama. We haul dirt, sand, aggregate, and asphalt from quarries, material yards, and plants straight to active jobsites."
         action={
           <Link
             to="/quote"
@@ -204,7 +204,7 @@ export function ServicesPage() {
                 Loadout &amp; Scale Verification
               </h3>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                Drivers load at your designated quarry, borrow pit, or asphalt plant, secure tarps, and collect scale weigh tickets for every run.
+                Drivers load at your designated quarry, supply yard, or asphalt plant, secure tarps, and collect scale weigh tickets for every run.
               </p>
             </StaggerItem>
 

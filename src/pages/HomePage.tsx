@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -26,18 +27,40 @@ import { useDocumentTitle } from '@/lib/useDocumentTitle';
 
 export function HomePage() {
   useDocumentTitle();
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div>
       {/* Full-Bleed Hero Banner Video */}
       <section className="relative mt-[68px] lg:mt-[76px] w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] flex items-end bg-zinc-950 overflow-hidden">
         <video
+          ref={heroVideoRef}
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
-          poster="/media/jns-fleet-lineup.jpg"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          poster="/media/jns-poster-hero-banner.jpg"
+          className="absolute inset-0 w-full h-full object-cover object-center transform-gpu will-change-transform"
           src="/media/jns-hero-banner.mp4"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/30 pointer-events-none" />
@@ -295,8 +318,8 @@ export function HomePage() {
                   <img
                     src={item.src}
                     alt={item.alt}
-                    loading="eager"
-                    decoding="sync"
+                    loading="lazy"
+                    decoding="async"
                     className={
                       item.orientation === 'portrait'
                         ? 'w-full h-full object-cover object-[center_35%] transition-transform duration-700 ease-out group-hover:scale-105'
@@ -347,7 +370,8 @@ export function HomePage() {
                       controls
                       muted
                       playsInline
-                      preload="auto"
+                      preload="none"
+                      poster={video.poster}
                       className="w-full aspect-[9/16] max-h-[480px] object-cover"
                       src={video.src}
                     />
